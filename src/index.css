@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-wa-deep: #075e54;
+  --color-wa-teal: #128c7e;
+  --color-wa-green: #1f8a5b;
+  --color-wa-bright: #25d366;
+  --color-wa-bubble: #d9fdd3;
+  --color-wa-canvas: #ece8df;
+  --color-app-bg: #f3f6f4;
+  --color-ink: #111b21;
+  --color-ink-muted: #54656f;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-app-bg);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.wa-wallpaper {
+  background-color: #ece8df;
+  background-image:
+    radial-gradient(rgba(7, 94, 84, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(18, 140, 126, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes typingBounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot-1 {
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot-2 {
+  animation: typingBounce 1.2s ease-in-out 0.16s infinite;
+}
+.typing-dot-3 {
+  animation: typingBounce 1.2s ease-in-out 0.32s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot-1,
+  .typing-dot-2,
+  .typing-dot-3 {
+    animation: none;
+    opacity: 0.7;
+  }
+}
